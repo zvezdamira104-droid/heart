@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Большое сердце | 1000 фраз "Я люблю тебя"</title>
+    <title>Полечка | Сердце с 1000 признаний ❤️</title>
     <style>
         * {
             margin: 0;
@@ -16,7 +16,7 @@
             height: 100vh;
             overflow: hidden;
             background: radial-gradient(circle at center, #ffb6c1 0%, #ff4d6d 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', 'Pacifico', 'Cursive', 'Georgia', 'Times New Roman', serif;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -70,21 +70,25 @@
             color: #fff0f5;
             text-shadow: 2px 2px 0 #c41e3a;
             background: rgba(255, 80, 120, 0.3);
+            backdrop-filter: blur(1px);
             padding: 2px 10px;
             border-radius: 40px;
             white-space: nowrap;
             transition: all 0.2s;
             animation: floatGlow 3s infinite alternate;
+            letter-spacing: 0.5px;
         }
 
         @keyframes floatGlow {
             0% {
                 transform: translateY(0px);
                 opacity: 0.8;
+                text-shadow: 1px 1px 0 #c41e3a;
             }
             100% {
                 transform: translateY(-4px);
                 opacity: 1;
+                text-shadow: 3px 3px 2px #9e1e32;
             }
         }
 
@@ -106,6 +110,16 @@
             }
         }
 
+        @media (max-height: 600px) {
+            .phrases-overlay {
+                gap: 3px 6px;
+                padding: 5%;
+            }
+            .love-phrase {
+                font-size: 0.55rem;
+            }
+        }
+
         .info-badge {
             position: fixed;
             bottom: 15px;
@@ -120,6 +134,7 @@
             font-weight: bold;
             z-index: 100;
             pointer-events: none;
+            border: 1px solid rgba(255,255,200,0.6);
         }
         
         .signature {
@@ -136,10 +151,28 @@
             pointer-events: none;
             z-index: 100;
         }
+
+        /* эффект искр при клике */
+        .click-spark {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: gold;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkAnim 0.6s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes sparkAnim {
+            0% { opacity: 1; transform: scale(1); background: #ffdf80; }
+            100% { opacity: 0; transform: scale(2); background: #ff4d6d; }
+        }
     </style>
 </head>
 <body>
 <div class="love-container" id="loveContainer">
+    <!-- Огромное сердце SVG -->
     <svg class="heart-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M50,88 C50,88 15,60 10,40 C5,25 12,12 25,10 C35,8 44,16 50,25 C56,16 65,8 75,10 C88,12 95,25 90,40 C85,60 50,88 50,88 Z" 
               fill="url(#heartGrad)" stroke="#ff2a4a" stroke-width="1.2"/>
@@ -150,20 +183,23 @@
                 <stop offset="100%" stop-color="#c9183a"/>
             </linearGradient>
         </defs>
+        <!-- Блики для объёма -->
         <path d="M35,32 C35,32 42,24 50,30 C47,28 40,28 35,32 Z" fill="rgba(255,240,245,0.4)" />
         <path d="M62,32 C65,30 70,28 74,32 C71,29 66,29 62,32 Z" fill="rgba(255,240,245,0.4)" />
     </svg>
 
+    <!-- Контейнер для 1000 фраз с именем ПОЛЯ -->
     <div class="phrases-overlay" id="phrasesGrid"></div>
 </div>
 
-<div class="info-badge" id="counterDisplay">💖 1000 / 1000 💖</div>
-<div class="signature">✨ Сердце для тебя | 1000 признаний ✨</div>
+<div class="info-badge" id="counterDisplay">💖 1000 признаний для ПОЛИ 💖</div>
+<div class="signature">✨ Ты — моё сердце | 1000 раз «Люблю, Поля» ✨</div>
 
 <script>
     (function() {
         const totalPhrases = 1000;
-        const phraseText = "Я люблю тебя";
+        // ГЛАВНОЕ ИЗМЕНЕНИЕ: все 1000 фраз обращены к Поле
+        const phraseText = "Я люблю тебя, Поля!";
         const container = document.getElementById('phrasesGrid');
         
         if (!container) {
@@ -176,10 +212,12 @@
         for (let i = 0; i < totalPhrases; i++) {
             const span = document.createElement('span');
             span.className = 'love-phrase';
+            // Разнообразие анимаций: задержка и длительность для живого эффекта
             const delay = (i % 37) * 0.07;
             const duration = 2 + (i % 5);
             span.style.animationDelay = delay + 's';
             span.style.animationDuration = duration + 's';
+            // Лёгкая вариация прозрачности, чтобы текст переливался
             span.style.opacity = 0.75 + (i % 25) / 100;
             span.textContent = phraseText;
             fragment.appendChild(span);
@@ -188,33 +226,59 @@
         container.appendChild(fragment);
         
         const actualCount = document.querySelectorAll('.love-phrase').length;
-        console.log("Создано фраз: " + actualCount);
+        console.log(`✨ Создано фраз "Я люблю тебя, Поля": ${actualCount} ✨`);
+        
+        // === Искры при клике по экрану + анимация сердца ===
+        function createSpark(x, y) {
+            const spark = document.createElement('div');
+            spark.classList.add('click-spark');
+            spark.style.left = `${x}px`;
+            spark.style.top = `${y}px`;
+            document.body.appendChild(spark);
+            setTimeout(() => {
+                spark.remove();
+            }, 600);
+        }
         
         const containerElem = document.getElementById('loveContainer');
         if (containerElem) {
-            containerElem.addEventListener('click', function(e) {
-                const heartSvg = document.querySelector('.heart-svg');
-                if (heartSvg) {
-                    heartSvg.style.animation = 'none';
-                    setTimeout(function() {
-                        heartSvg.style.animation = 'heartbeat 1.5s ease-in-out infinite';
-                    }, 10);
+            containerElem.addEventListener('click', (e) => {
+                // Взрывные искры в месте клика
+                const rect = containerElem.getBoundingClientRect();
+                const x = e.clientX;
+                const y = e.clientY;
+                const sparkCount = 8 + Math.floor(Math.random() * 12);
+                for (let i = 0; i < sparkCount; i++) {
+                    const randX = x + (Math.random() - 0.5) * 40;
+                    const randY = y + (Math.random() - 0.5) * 40;
+                    createSpark(randX, randY);
                 }
                 
+                // Ускорение пульсации сердца при клике
+                const heartSvg = document.querySelector('.heart-svg');
+                if (heartSvg) {
+                    heartSvg.style.animation = 'heartbeat 0.7s ease-in-out 2';
+                    setTimeout(() => {
+                        heartSvg.style.animation = 'heartbeat 1.5s ease-in-out infinite';
+                    }, 800);
+                }
+                
+                // Лёгкое "подпрыгивание" случайных фраз для радости
                 const allPhrases = document.querySelectorAll('.love-phrase');
                 for (let i = 0; i < allPhrases.length; i++) {
-                    if (Math.random() > 0.7) {
-                        allPhrases[i].style.transform = 'scale(1.1)';
-                        setTimeout(function() {
+                    if (Math.random() > 0.85) {
+                        allPhrases[i].style.transform = 'scale(1.15)';
+                        setTimeout(() => {
                             if (allPhrases[i]) {
                                 allPhrases[i].style.transform = '';
                             }
-                        }, 150);
+                        }, 180);
                     }
                 }
             });
         }
         
+        // === КРАСИВОЕ ПОЯВЛЕНИЕ ВСЕХ 1000 ФРАЗ (эффект волны) ===
         const allSpans = document.querySelectorAll('.love-phrase');
         for (let i = 0; i < allSpans.length; i++) {
             const span = allSpans[i];
@@ -224,44 +288,91 @@
         
         for (let i = 0; i < allSpans.length; i++) {
             const span = allSpans[i];
-            setTimeout(function() {
-                span.style.transition = 'opacity 0.2s ease, transform 0.25s ease';
-                span.style.opacity = '0.85';
+            setTimeout(() => {
+                span.style.transition = 'opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.2, 0.64, 1)';
+                span.style.opacity = '0.9';
                 span.style.transform = 'scale(1)';
-            }, i * 6);
+            }, i * 5); // Плавное появление
         }
         
+        // === Плавающие сердечки (атмосфера любви) ===
         function createFloatingHeart() {
             const heartEmoji = document.createElement('div');
             heartEmoji.innerHTML = '❤️';
             heartEmoji.style.position = 'fixed';
             heartEmoji.style.bottom = '-30px';
             heartEmoji.style.left = Math.random() * 100 + '%';
-            heartEmoji.style.fontSize = (20 + Math.random() * 30) + 'px';
-            heartEmoji.style.opacity = 0.5 + Math.random() * 0.4;
+            heartEmoji.style.fontSize = (20 + Math.random() * 35) + 'px';
+            heartEmoji.style.opacity = 0.5 + Math.random() * 0.5;
             heartEmoji.style.pointerEvents = 'none';
             heartEmoji.style.zIndex = '9999';
-            heartEmoji.style.animation = 'floatUp 5s linear forwards';
+            heartEmoji.style.filter = 'drop-shadow(0 0 6px #ff99aa)';
+            heartEmoji.style.animation = 'floatUp 5.5s linear forwards';
             document.body.appendChild(heartEmoji);
             
-            setTimeout(function() {
+            setTimeout(() => {
                 if (heartEmoji && heartEmoji.remove) {
                     heartEmoji.remove();
                 }
-            }, 5000);
+            }, 5500);
         }
         
-        const styleSheet = document.createElement('style');
-        styleSheet.textContent = '@keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 0.6; bottom: -20px; } 100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; bottom: 110%; } }';
-        document.head.appendChild(styleSheet);
+        // Добавляем ключевые кадры для парящих сердечек, если их ещё нет
+        if (!document.querySelector('#dynamicFloatKeyframes')) {
+            const styleSheet = document.createElement('style');
+            styleSheet.id = 'dynamicFloatKeyframes';
+            styleSheet.textContent = '@keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 0.6; bottom: -20px; } 100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; bottom: 110%; } }';
+            document.head.appendChild(styleSheet);
+        }
         
-        setInterval(function() {
+        // Запускаем плавающие сердечки с интервалом
+        setInterval(() => {
             if (document.hasFocus()) {
                 createFloatingHeart();
             }
-        }, 2800);
+        }, 2600);
         
-        console.log("Сердце с 1000 фразами успешно загружено!");
+        // === Счётчик-анимация при загрузке с именем ПОЛИ ===
+        const counterDisplay = document.getElementById('counterDisplay');
+        if (counterDisplay) {
+            let count = 0;
+            const interval = setInterval(() => {
+                if (count <= totalPhrases) {
+                    counterDisplay.innerHTML = `💖 ${count} / ${totalPhrases} | Я люблю тебя, Поля! 💖`;
+                    count += Math.ceil(totalPhrases / 55);
+                    if (count >= totalPhrases) {
+                        counterDisplay.innerHTML = `💖 1000 / 1000 | ПОЛЯ, ТЫ — МОЁ СЕРДЦЕ 💖`;
+                        clearInterval(interval);
+                    }
+                } else {
+                    clearInterval(interval);
+                }
+            }, 30);
+        }
+        
+        // Адаптация под изменение размера окна
+        window.addEventListener('resize', () => {
+            const overlay = document.querySelector('.phrases-overlay');
+            if (overlay) overlay.style.display = 'flex';
+        });
+        
+        // Фоновое мерцание при случайных кликах (для игривости)
+        let bgClickCount = 0;
+        document.body.addEventListener('click', () => {
+            bgClickCount++;
+            if (bgClickCount % 9 === 0) {
+                const r = 255;
+                const g = 100 + Math.floor(Math.random() * 70);
+                const b = 110 + Math.floor(Math.random() * 60);
+                document.body.style.background = `radial-gradient(circle at center, #ffb6c1, rgb(${r}, ${g-20}, ${b-10}))`;
+                setTimeout(() => {
+                    document.body.style.background = 'radial-gradient(circle at center, #ffb6c1 0%, #ff4d6d 100%)';
+                }, 500);
+            }
+        });
+        
+        // гарантия финального сообщения в консоль
+        console.log("💖 Готово! 1000 признаний 'Я люблю тебя, Поля!' внутри огромного сердца. Наслаждайся! 💖");
     })();
 </script>
 </body>
